@@ -1,20 +1,20 @@
-# Example MCP Server
+# Stripe MCP Server
 
-MCP server providing Example API functionality via FastMCP.
+MCP server providing Stripe API functionality via FastMCP.
 
 ## Architecture
 
 ```
-src/mcp_example/
+src/mcp_stripe/
 ├── server.py      # MCP tools (FastMCP) + entrypoints
-├── api_client.py  # Async HTTP client for Example API
+├── api_client.py  # Async HTTP client for Stripe API
 └── api_models.py  # Pydantic models for API responses
 ```
 
 ## Critical
 
-- Package name: `@nimblebraininc/example` (npm-style scope, matches GitHub org)
-- Manifest uses module execution: `python -m mcp_example.server`
+- Package name: `@nimblebraininc/stripe` (npm-style scope, matches GitHub org)
+- Manifest uses module execution: `python -m mcp_stripe.server`
 - Server needs both entrypoints:
   ```python
   app = mcp.http_app()  # HTTP deployment
@@ -22,6 +22,8 @@ src/mcp_example/
       mcp.run()  # Stdio for Claude Desktop / mpak
   ```
 - All logs to stderr (stdout is reserved for JSON-RPC)
+- Stripe uses form-encoded request bodies (NOT JSON) for POST requests
+- Stripe returns JSON responses with snake_case fields (no aliasing needed)
 
 ## user_config
 
@@ -37,7 +39,7 @@ API key configured via manifest `user_config`, not hardcoded:
   },
   "server": {
     "mcp_config": {
-      "env": { "EXAMPLE_API_KEY": "${user_config.api_key}" }
+      "env": { "STRIPE_API_KEY": "${user_config.api_key}" }
     }
   }
 }
@@ -70,20 +72,9 @@ Version lives in four files that MUST stay in sync:
 | `manifest.json` | `version` |
 | `server.json` | `version` |
 | `pyproject.toml` | `version` |
-| `src/mcp_example/__init__.py` | `__version__` |
+| `src/mcp_stripe/__init__.py` | `__version__` |
 
 Bump all at once: `make bump VERSION=0.2.0`
-
-## Releasing
-
-```bash
-make bump VERSION=0.2.0
-git add -A && git commit -m "Bump version to 0.2.0"
-git tag v0.2.0 && git push origin main v0.2.0
-gh release create v0.2.0 --title "v0.2.0" --notes "- changelog"
-```
-
-GitHub Actions builds and uploads MCPB bundles automatically on release.
 
 ## Adding New Tools
 

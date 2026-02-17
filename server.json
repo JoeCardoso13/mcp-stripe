@@ -1,7 +1,7 @@
 {
-  "name": "@nimblebraininc/example",
+  "name": "@nimblebraininc/stripe",
   "version": "0.1.0",
-  "description": "MCP server for the Example API",
+  "description": "MCP server for the Stripe API",
   "publisher": "nimblebraininc",
-  "repository": "https://github.com/NimbleBrainInc/mcp-example"
+  "repository": "https://github.com/JoeCardoso13/mcp-stripe"
 }

@@ -1,91 +1,39 @@
-# Example MCP Server
+# @nimblebraininc/stripe
 
-An MCP (Model Context Protocol) server that provides access to the Example API, allowing AI assistants to interact with Example data.
+MCP server for the [Stripe API](https://docs.stripe.com/api). Manage customers, invoices, subscriptions, products, prices, payments, and more.
 
-## Features
-
-- List and retrieve items from the Example API
-- Async HTTP client with error handling
-- Typed responses with Pydantic models
-
-## Installation
-
-### Using mpak (Recommended)
-
-```bash
-# Configure your API key
-mpak config set @nimblebraininc/example api_key=your_api_key_here
-
-# Run the server
-mpak run @nimblebraininc/example
-```
-
-### Manual Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/NimbleBrainInc/mcp-example.git
-cd mcp-example
-
-# Install dependencies with uv
-uv sync
-
-# Set your API key
-export EXAMPLE_API_KEY=your_api_key_here
-
-# Run the server
-uv run python -m mcp_example.server
-```
-
-## Configuration
-
-### Getting Your API Key
-
-1. Go to https://example.com/settings/api
-2. Create a new API key
-3. Copy the key
-
-### Claude Desktop Configuration
-
-Add to your `~/.claude/settings.json`:
-
-```json
-{
-  "mcpServers": {
-    "example": {
-      "command": "mpak",
-      "args": ["run", "@nimblebraininc/example"]
-    }
-  }
-}
-```
-
-## Available Tools
+## Tools
 
 | Tool | Description |
 |------|-------------|
-| `list_items` | List items from the API with optional limit |
-| `get_item` | Get a single item by its ID |
+| `list_customers` | List customers with optional email filter |
+| `get_customer` | Retrieve a customer by ID |
+| `create_customer` | Create a new customer |
+| `list_invoices` | List invoices with optional filters |
+| `create_invoice` | Create a draft invoice for a customer |
+| `send_invoice` | Finalize and send an invoice |
+| `list_subscriptions` | List subscriptions with optional filters |
+| `list_products` | List products |
+| `create_product` | Create a new product |
+| `list_prices` | List prices with optional product filter |
+| `create_price` | Create a new price for a product |
+| `list_payment_intents` | List payment intents |
+| `get_balance` | Retrieve account balance |
+| `create_payment_link` | Create a shareable payment link |
+
+## Setup
+
+1. Get your API key from [Stripe Dashboard](https://dashboard.stripe.com/apikeys)
+2. Configure via mpak:
+   ```bash
+   mpak config set @nimblebraininc/stripe api_key sk_test_...
+   ```
 
 ## Development
 
 ```bash
-# Install dev dependencies
 uv sync --dev
-
-# Run tests
 uv run pytest tests/ -v
-
-# Format code
-uv run ruff format src/ tests/
-
-# Lint
-uv run ruff check src/ tests/
-
-# Type check
-uv run ty check src/
-
-# Run all checks
 make check
 ```
 
